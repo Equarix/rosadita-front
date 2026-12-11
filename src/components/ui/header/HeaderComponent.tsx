@@ -29,7 +29,7 @@ export default function HeaderComponent({
         className={clsx(
           "w-full z-50 transition-all duration-300",
           isFixed ? "fixed top-0 left-0 right-0 py-2 sm:py-3" : "relative",
-          headerType === TypeHeader.TYPE_TWO
+          headerType === TypeHeader.TYPE_TWO || headerType === TypeHeader.APPLE_GLASS
             ? "px-3 sm:px-6 lg:px-8"
             : "bg-white/95 backdrop-blur-md shadow-xs border-b border-gray-100",
         )}
@@ -37,9 +37,11 @@ export default function HeaderComponent({
         <div
           className={clsx(
             "mx-auto transition-all duration-300",
-            headerType === TypeHeader.TYPE_TWO
-              ? "w-full md:max-w-fit bg-white/95 backdrop-blur-md rounded-2xl md:rounded-full border border-gray-200/80 shadow-md px-4 sm:px-6"
-              : "max-w-[1400px] px-4 sm:px-6 lg:px-8",
+            headerType === TypeHeader.APPLE_GLASS
+              ? "w-full md:max-w-fit bg-white/65 backdrop-blur-[20px] backdrop-saturate-[180%] rounded-2xl md:rounded-full border border-slate-200/70 border-t-white/90 shadow-[0_12px_36px_-10px_rgba(15,23,42,0.12)] px-4 sm:px-6"
+              : headerType === TypeHeader.TYPE_TWO
+                ? "w-full md:max-w-fit bg-white/95 backdrop-blur-md rounded-2xl md:rounded-full border border-gray-200/80 shadow-md px-4 sm:px-6"
+                : "max-w-[1400px] px-4 sm:px-6 lg:px-8",
           )}
         >
           <div className="flex items-center justify-between h-14 sm:h-16 md:h-20 gap-3 sm:gap-8">

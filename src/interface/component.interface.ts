@@ -19,6 +19,102 @@ export interface Component {
   testimonialsComponent?: TestimonialsComponent;
   carrouselComponent?: CarrouselComponent;
   tableComponent?: TableComponent;
+  appleHeroComponent?: AppleHeroComponent;
+  appleBentoGridComponent?: AppleBentoGridComponent;
+  appleShowcaseDockComponent?: AppleShowcaseDockComponent;
+  applePricingComponent?: ApplePricingComponent;
+}
+
+export interface AppleHeroComponent {
+  badge?: string;
+  title: string;
+  highlight?: string;
+  subtitle: string;
+  primaryCta?: {
+    label: string;
+    href: string;
+    isExternal?: boolean;
+  };
+  secondaryCta?: {
+    label: string;
+    href: string;
+    isExternal?: boolean;
+  };
+  previewImage: string;
+  previewAlt?: string;
+  metrics?: Array<{
+    label: string;
+    value: string;
+  }>;
+  variant?: "glass" | "minimal" | "dark";
+}
+
+export interface AppleBentoItem {
+  id: string;
+  badge: string;
+  title: string;
+  description: string;
+  icon?: string;
+  span?: 1 | 2;
+  tone?: "glass" | "blue" | "dark";
+  highlights?: string[];
+  previewImage?: string;
+}
+
+export interface AppleBentoGridComponent {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  items: AppleBentoItem[];
+  variant?: "bento" | "compact";
+}
+
+export interface AppleShowcaseItem {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  badge?: string;
+}
+
+export interface AppleShowcaseDockComponent {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  items: AppleShowcaseItem[];
+  variant?: "light" | "dark";
+}
+
+export interface ApplePricingTier {
+  id: string;
+  name: string;
+  badge?: string;
+  tagline: string;
+  monthlyPrice: string;
+  localPrice?: string;
+  currency?: string;
+  periodLabel?: string;
+  localPeriodLabel?: string;
+  highlighted?: boolean;
+  limits: string[];
+  features: string[];
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export interface ApplePricingComponent {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  addonBanner?: {
+    badge: string;
+    title: string;
+    description: string;
+    price: string;
+  };
+  tiers: ApplePricingTier[];
+  variant?: "cloud_local" | "simple";
 }
 
 export type TableColumnType =
@@ -122,6 +218,7 @@ export interface QuoteComponent {
 export enum TypeHeader {
   TYPE_ONE = "type_one",
   TYPE_TWO = "type_two",
+  APPLE_GLASS = "apple_glass",
 }
 
 export interface HeaderComponent {
@@ -193,6 +290,10 @@ export type ComponentType =
   | "TESTIMONIALS"
   | "CARROUSEL"
   | "TABLE"
+  | "APPLE_HERO"
+  | "APPLE_BENTO_GRID"
+  | "APPLE_SHOWCASE_DOCK"
+  | "APPLE_PRICING"
   | "UNKNOWN";
 
 export type LanguageType =

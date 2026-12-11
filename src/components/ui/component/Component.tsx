@@ -18,6 +18,10 @@ import QuestionsComponent from "../questions/QuestionsComponent";
 import TestimonialsComponent from "../testimonials/TestimonialsComponent";
 import CarrouselComponent from "../carrousel/CarrouselComponent";
 import TableComponent from "../table/TableComponent";
+import AppleHero from "../apple/AppleHero";
+import AppleBentoGrid from "../apple/AppleBentoGrid";
+import AppleShowcaseDock from "../apple/AppleShowcaseDock";
+import ApplePricing from "../apple/ApplePricing";
 
 export default function Component({ type, sectionId, ...props }: ComponentType & { sectionId?: string }) {
   const ComponentMap: Record<ComponentEnum, ReactNode> = {
@@ -36,6 +40,12 @@ export default function Component({ type, sectionId, ...props }: ComponentType &
     TESTIMONIALS: <TestimonialsComponent {...props.testimonialsComponent!} />,
     CARROUSEL: <CarrouselComponent {...props.carrouselComponent!} />,
     TABLE: <TableComponent {...props.tableComponent!} />,
+    APPLE_HERO: <AppleHero {...props.appleHeroComponent!} />,
+    APPLE_BENTO_GRID: <AppleBentoGrid {...props.appleBentoGridComponent!} />,
+    APPLE_SHOWCASE_DOCK: (
+      <AppleShowcaseDock {...props.appleShowcaseDockComponent!} />
+    ),
+    APPLE_PRICING: <ApplePricing {...props.applePricingComponent!} />,
     UNKNOWN: <div>Unknown Component Type</div>,
   };
 
